@@ -6,7 +6,7 @@ S=4; N=450*S
 FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FR="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 def blank(): return Image.new("RGBA",(N,N),(0,0,0,0))
 def P(r,a):
- t=math.radians(a); return (225*S+r*S*math.sin(t),225*S-r*S*math.cos(t))
+ t=math.radians(a); return (225+r*math.sin(t),225-r*math.cos(t))
 def line(d,p1,p2,w,c):
  p1=(p1[0]*S,p1[1]*S); p2=(p2[0]*S,p2[1]*S); d.line((p1,p2),fill=c,width=int(w*S))
  q=w*S/2
@@ -43,12 +43,12 @@ def arc(a0,a1,r,w,c):
  ro=r+w/2; bb=((225-ro)*S,(225-ro)*S,(225+ro)*S,(225+ro)*S)
  d.arc(bb,a0-90,a1-90,fill=c+(255,),width=int(w*S))
  for a in (a0,a1):
-  x,y=P(r,a); q=w*S/2; d.ellipse((x-q,y-q,x+q,y+q),fill=c+(255,))
+  x,y=P(r,a); x*=S; y*=S; q=w*S/2; d.ellipse((x-q,y-q,x+q,y+q),fill=c+(255,))
 for a0,a1 in ((-29,-2),(2,29),(182,209),(151,178)): arc(a0,a1,196,8,DIM)
 pos={}
 for k,a,label in (("temp",-15.5,"TEMP"),("steps",15.5,"KORACI"),("wind",195.5,"KM/H"),("bat",164.5,"BAT")):
  x,y=P(160,a); top=k in ("temp","steps"); txt(d,(x/S,y/S+(19 if top else 13)),label,10,(200,32,15,255))
- pos[k]=(x/S,(y/S-5 if top else y/S-11))
+ pos[k]=(x,(y-5 if top else y-11))
 txt(d,(225,31),"12",13,R+(255,)); txt(d,(225,419),"6",13,R+(255,))
 save(ov,"overlay")
 # Ambient display
