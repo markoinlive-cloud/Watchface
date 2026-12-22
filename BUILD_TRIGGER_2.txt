@@ -1,0 +1,1 @@
+Rebuild after restoring full generated assets and watch face XML.
