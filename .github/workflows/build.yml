@@ -23,14 +23,29 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build Wear OS APK
-        run: gradle :app:assembleDebug --stacktrace
-      - name: Verify APK
+      - name: Build signed Wear OS release APK
+        run: gradle :app:assembleRelease --stacktrace
+      - name: Verify resource-only WFF APK
+        shell: bash
         run: |
-          test -s app/build/outputs/apk/debug/app-debug.apk
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          set -euo pipefail
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          echo "APK size:"
+          ls -lh "$APK"
+          echo "Checking for forbidden executable code..."
+          if unzip -Z1 "$APK" | grep -Eq '^classes([0-9]+)?\\.dex$'; then
+            echo "ERROR: APK contains DEX code; WFF packages must be resource-only."
+            exit 1
+          fi
+          echo "No DEX files found."
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+          echo "APK contents:"
+          unzip -Z1 "$APK" | sort
       - uses: actions/upload-artifact@v4
         with:
-          name: ultra-red-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: ultra-red-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
