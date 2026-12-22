@@ -1,0 +1,1 @@
+# Source asset generator from the original project.
