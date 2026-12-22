@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WatchFaceInfo xmlns:android="http://schemas.android.com/apk/res/android" android:thumbnail="@drawable/preview" />
+<WatchFaceInfo>
+    <Preview value="@drawable/preview" />
+    <Category value="CATEGORY_EMPTY" />
+    <MultipleInstancesAllowed value="false" />
+    <Editable value="false" />
+</WatchFaceInfo>
