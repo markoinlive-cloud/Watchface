@@ -1,0 +1,1 @@
+Trigger rebuilt Ultra Red APK after restoring generated PNG assets.
